@@ -10,6 +10,7 @@ import { ShareButtons, StickyWhatsAppBar } from "./ShareButtons";
 import type { StoredSession } from "@/lib/tests/types";
 import { getTestBySlug, tests } from "@/data/tests";
 import { fetchScorePercentile } from "@/lib/analytics/percentile";
+import { trackEvent } from "@/lib/analytics/events";
 import { getInvitation, getTestHeadline } from "@/lib/share/share-copy";
 import { calculateScore, getResultRange, getScoreBounds } from "@/lib/tests/scoring";
 import { getCompletedTestSlugs, getStoredSession, hasChosenNickname } from "@/lib/tests/storage";
@@ -59,6 +60,22 @@ export function ResultView({
     const result = getResultRange(test, score);
     return { score, result, bounds: getScoreBounds(test) };
   }, [session, test]);
+
+  // Resultado visto: una sola vez por test terminado en este celular (volver
+  // a abrir el resultado no suma), para el embudo resultado -> compartir.
+  const viewedSlug = session?.completedAt ? session.testSlug : undefined;
+  const viewedSessionId = session?.sessionId;
+  useEffect(() => {
+    if (!viewedSlug || !viewedSessionId) return;
+    const key = `testometro:result-viewed:${viewedSessionId}`;
+    try {
+      if (window.localStorage.getItem(key)) return;
+      window.localStorage.setItem(key, "1");
+    } catch {
+      return;
+    }
+    trackEvent("result_viewed", { testSlug: viewedSlug, sessionId: viewedSessionId });
+  }, [viewedSlug, viewedSessionId]);
 
   const resultScore = resultData?.score;
   useEffect(() => {

@@ -10,7 +10,12 @@ export type { QuestionFormat };
 // Para apagar la prueba y dejar a todos con el ganador, cambiar null por
 // "una" o "bloques" (un commit de una línea). Después se puede borrar el
 // código del perdedor.
-export const winningFormat: QuestionFormat | null = null;
+//
+// Cerrada el 2026-12-10: con unas 400 personas por formato terminaron 76,9%
+// en bloques y 76,3% en una por pantalla (sin diferencia). Juan eligió "una".
+// Las sesiones a medias en bloques también siguen en "una" (las respuestas
+// se guardan por pregunta, así que no se pierde nada).
+export const winningFormat: QuestionFormat | null = "una";
 
 const assignedKey = "testometro:formato";
 

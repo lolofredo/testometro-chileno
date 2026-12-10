@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, Trophy } from "lucide-react";
 import { GaugeDial } from "@/components/brand/GaugeDial";
+import { TrackCoverView } from "@/components/share/SharedResultTracking";
 import { getTestBySlug } from "@/data/tests";
 import { getTestHeadline } from "@/lib/share/share-copy";
 import { howItWorks } from "@/lib/tests/cards";
@@ -109,6 +110,7 @@ export default async function TestDetailPage({ params }: PageProps) {
 
   return (
     <div style={theme}>
+      <TrackCoverView testSlug={test.slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -13,6 +13,7 @@ import { addRemoteLeaderboardEntry } from "@/lib/supabase/leaderboard";
 import { cleanShareNickname, RANKING_NICKNAME_MAX_LENGTH } from "@/lib/share/nickname";
 import { trackEvent } from "@/lib/analytics/events";
 import { recordAnonymousAnswers } from "@/lib/analytics/answers";
+import { recordQuestionAnswered } from "@/lib/analytics/progress";
 import { getReviewFormat } from "@/lib/review-mode";
 import {
   addLeaderboardEntry,
@@ -48,6 +49,9 @@ export function TestPlayer({ test }: { test: TestDefinition }) {
   const sessionRef = useRef<StoredSession | null>(null);
   // Bloques ya anotados en esta visita, para no repetir el evento.
   const trackedBlocks = useRef(new Set<number>());
+  // Momento en que apareció la pregunta actual (formato "una"), para medir
+  // cuánto se demora cada respuesta.
+  const questionShownAt = useRef<number | null>(null);
 
   const blocks = useMemo(() => chunkQuestions(test.questions, blockSize), [test.questions]);
   const exitHref = `/tests/${test.slug}`;
@@ -94,6 +98,13 @@ export function TestPlayer({ test }: { test: TestDefinition }) {
     update(ready);
   }, [router, searchParams, test, update]);
 
+  // Cada vez que cambia la pregunta en pantalla (formato "una") se reinicia
+  // el reloj de esa pregunta.
+  const currentQuestion = session?.currentQuestion;
+  useEffect(() => {
+    questionShownAt.current = format === "una" && currentQuestion !== undefined ? performance.now() : null;
+  }, [currentQuestion, format]);
+
   const trackBlockCompleted = useCallback(
     (block: number) => {
       const current = sessionRef.current;
@@ -118,12 +129,19 @@ export function TestPlayer({ test }: { test: TestDefinition }) {
   }, [blocks.length, trackBlockCompleted]);
 
   // Formato "una": responder fija la respuesta (no la borra si se repite).
+  // La primera respuesta de cada pregunta suma al avance anónimo, con el
+  // tiempo que tardó.
   const answerOne = useCallback(
     (questionOrder: number, answer: AnswerValue) => {
       const current = sessionRef.current;
-      if (current) update(setAnswer(current, questionOrder, answer));
+      if (!current) return;
+      if (!current.answers[String(questionOrder)]) {
+        const shownAt = questionShownAt.current;
+        recordQuestionAnswered(test, format, questionOrder, shownAt === null ? null : performance.now() - shownAt);
+      }
+      update(setAnswer(current, questionOrder, answer));
     },
-    [update]
+    [format, test, update]
   );
 
   const changeIndex = useCallback(
@@ -144,13 +162,18 @@ export function TestPlayer({ test }: { test: TestDefinition }) {
     [showNameStep, test.questions.length, trackBlockCompleted, update]
   );
 
-  // Formato en bloques: tocar de nuevo la misma respuesta la borra.
+  // Formato en bloques: tocar de nuevo la misma respuesta la borra. La
+  // primera respuesta de cada pregunta suma al avance anónimo (sin tiempo:
+  // en bloques no se sabe cuándo empezó a leerla).
   function answerInBlock(questionOrder: number, answer: AnswerValue) {
     const current = sessionRef.current;
     if (!current) return;
     if (current.answers[String(questionOrder)] === answer) {
       update(clearAnswer(current, questionOrder));
       return;
+    }
+    if (!current.answers[String(questionOrder)]) {
+      recordQuestionAnswered(test, format, questionOrder, null);
     }
     update(setAnswer(current, questionOrder, answer));
   }

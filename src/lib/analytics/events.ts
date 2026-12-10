@@ -16,7 +16,11 @@ export type EventName =
   | "share_click"
   | "shared_link_opened"
   | "shared_link_cta_click"
-  | "next_test_click";
+  | "next_test_click"
+  // Portada de un test vista (/tests/<slug>), para compararla con "Empezar".
+  | "cover_viewed"
+  // Resultado visto, una vez por test terminado (embudo resultado -> compartir).
+  | "result_viewed";
 
 export type ShareChannel = "whatsapp" | "native" | "x" | "copy" | "story";
 

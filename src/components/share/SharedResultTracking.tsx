@@ -18,6 +18,20 @@ export function TrackSharedOpen({ testSlug }: { testSlug: string }) {
   return null;
 }
 
+// Cuenta una vista de la portada de un test. Solo navegadores que ejecutan
+// JavaScript (los robots de Google y las vistas previas no suman).
+export function TrackCoverView({ testSlug }: { testSlug: string }) {
+  const tracked = useRef(false);
+
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent("cover_viewed", { testSlug });
+  }, [testSlug]);
+
+  return null;
+}
+
 // Link hacia un test desde un resultado compartido: anota el clic y marca
 // que el test que empiece esta persona vino de un link compartido.
 export function ShareCtaLink({
