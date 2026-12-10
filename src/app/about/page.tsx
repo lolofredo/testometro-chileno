@@ -39,7 +39,7 @@ export default function AboutPage() {
           Tus respuestas se guardan de forma anónima, sin tu nickname, para estadísticas que solo se publican como totales.
         </p>
         <Link
-          className="focus-ring mt-2 inline-flex min-h-[52px] items-center rounded-xl bg-tomato px-6 text-sm font-black uppercase text-paper shadow-lift"
+          className="focus-ring mt-2 inline-flex min-h-[52px] items-center rounded-xl bg-ink px-6 text-sm font-black uppercase text-paper shadow-lift"
           href="/tests"
         >
           Ver tests

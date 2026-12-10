@@ -6,7 +6,6 @@ import { GaugeDial } from "@/components/brand/GaugeDial";
 import { TrackCoverView } from "@/components/share/SharedResultTracking";
 import { getTestBySlug } from "@/data/tests";
 import { getTestHeadline } from "@/lib/share/share-copy";
-import { howItWorks } from "@/lib/tests/cards";
 import { testThemeStyle } from "@/lib/tests/theme";
 import { getDurationLabel } from "@/lib/tests/duration";
 import { getCatalogTestBySlug } from "@/data/test-catalog";
@@ -129,7 +128,7 @@ export default async function TestDetailPage({ params }: PageProps) {
             </span>
           </h1>
           <p className="text-sm font-bold">
-            {test.questions.length} preguntas de sí o no · {getDurationLabel(test)}
+            {getDurationLabel(test)}
           </p>
           <Link
             className="focus-ring mt-1 flex min-h-[54px] w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-paper px-6 text-[15px] font-black uppercase tracking-[0.03em] text-ink shadow-lift transition hover:-translate-y-0.5"
@@ -143,17 +142,6 @@ export default async function TestDetailPage({ params }: PageProps) {
 
       <div className="mx-auto grid max-w-3xl gap-6 px-4 py-6 sm:py-10">
         <p className="text-base font-semibold leading-relaxed text-ink/80 sm:text-lg">{test.description}</p>
-
-        <ol className="grid gap-2.5">
-          {howItWorks.map((step, index) => (
-            <li className="flex items-start gap-2.5 font-bold" key={step}>
-              <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-ink font-display text-[13px] text-paper">
-                {index + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ol>
 
         <Link
           className="focus-ring inline-flex min-h-11 w-fit items-center gap-2 text-[13px] font-black uppercase underline decoration-2 underline-offset-4"

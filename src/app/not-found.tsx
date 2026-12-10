@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Gauge } from "@/components/brand/Gauge";
-import { FeaturedTest } from "@/components/home/FeaturedTest";
+import { HomeFeatured } from "@/components/home/HomeFeatured";
 import { getOrderedTestCards } from "@/lib/tests/cards";
 
 export default function NotFound() {
@@ -20,7 +20,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-6 text-left">
-          <FeaturedTest card={featured} />
+          <HomeFeatured card={featured} />
         </div>
 
         <Link

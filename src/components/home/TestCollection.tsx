@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { TestCardData } from "@/lib/tests/cards";
 import { getCompletedTestSlugs } from "@/lib/tests/storage";
 import { testThemeStyle } from "@/lib/tests/theme";
+import { featuredBadge, featuredSlug } from "@/lib/tests/featured";
 
 function useCompletedSlugs() {
   const [done, setDone] = useState<Set<string> | null>(null);
@@ -91,7 +92,8 @@ export function TestTiles({ cards, featuredSlug }: { cards: TestCardData[]; feat
   );
 }
 
-// Filas de color del catálogo.
+// Filas del catálogo: misma familia que las tarjetas de la home (blancas, con
+// borde y franja gris). El destacado lleva el borde del color del test.
 export function TestRows({ cards }: { cards: TestCardData[] }) {
   const done = useCompletedSlugs();
 
@@ -99,22 +101,26 @@ export function TestRows({ cards }: { cards: TestCardData[] }) {
     <div className="grid gap-3 md:grid-cols-2 md:gap-4">
       {cards.map((card) => {
         const isDone = Boolean(done?.has(card.slug));
+        const featured = card.slug === featuredSlug;
         return (
           <Link
-            className="focus-ring relative flex items-end justify-between gap-3 rounded-2xl bg-test p-4 text-test-on transition hover:-translate-y-0.5 sm:p-5"
+            className={`focus-ring relative flex items-end justify-between gap-3 overflow-hidden rounded-2xl bg-white p-4 pl-5 text-ink transition hover:-translate-y-0.5 sm:p-5 sm:pl-6 ${
+              featured ? "border-[3px] border-test" : "border border-ink/15 hover:border-ink/40"
+            }`}
             href={card.href}
             key={card.slug}
             style={testThemeStyle(card.slug)}
           >
+            {featured ? null : <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-ink/15" />}
             {isDone ? <DoneStamp /> : null}
             <div className="min-w-0">
               <h2>
-                <span className={`display block text-[22px] sm:text-3xl ${isDone ? "pr-16" : ""}`}>{card.headline}</span>
-                <span className="mt-2 block text-[13px] font-extrabold leading-snug">{card.title}</span>
+                <span className={`display block text-[20px] sm:text-[26px] ${isDone ? "pr-16" : ""}`}>{card.headline}</span>
+                <span className="mt-1.5 block text-[13px] font-bold text-muted">
+                  {card.title} · {card.durationLabel}
+                  {featured ? ` · ${featuredBadge}` : card.label === "Nuevo" ? " · Nuevo" : ""}
+                </span>
               </h2>
-              <p className="text-[13px] font-extrabold leading-snug">
-                {card.questionCount} preguntas · {card.durationLabel}
-              </p>
             </div>
             <span className="shrink-0">
               <ActionLabel done={isDone} />

@@ -63,9 +63,14 @@ export function getShareText(input: {
 }) {
   const { question } = getInvitation(input.testSlug, input.testTitle);
 
+  // Formato decidido por Juan el 2026-12-10, sin emoji y con el título del
+  // resultado en vez del puntaje (el puntaje sigue en la imagen):
+  // «Me tiro el peo más arriba del poto.» Saqué «Un Kike Morandé cualquiera»
+  // en el Cuicómetro. ¿Y tú qué tan cuico eres?
+  // El "¿Y tú…?" lo agrega siempre el sitio: las frases no deben traerlo.
   if (testsWithSharePhrases.has(input.testSlug)) {
-    return `«${input.sharePhrase}» Saqué ${input.score} en el ${input.testTitle} 😅 ${question}`;
+    return `«${input.sharePhrase}» Saqué «${input.resultTitle}» en el ${input.testTitle}. ${question}`;
   }
 
-  return `Me salió «${input.resultTitle}» (${input.score} pts) en el ${input.testTitle} 😅 ${question}`;
+  return `Saqué «${input.resultTitle}» en el ${input.testTitle}. ${question}`;
 }
