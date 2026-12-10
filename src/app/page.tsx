@@ -52,11 +52,11 @@ export default function HomePage() {
           gente busca); la marca va en el título de la página y en el logo. */}
       <section className="mx-auto max-w-6xl">
         <div className="mb-3 lg:mb-5">
-          <p className="text-[11px] font-black uppercase tracking-[0.09em] text-muted lg:text-xs">
+          <p className="text-[11px] font-black uppercase tracking-[0.09em] text-tomato lg:text-xs">
             Si no te gusta, anda al Sernac
           </p>
           <div className="display mt-1 text-[24px] sm:text-4xl lg:text-[44px]">
-            Responde, comparte y <span className="text-tomato">compárate</span>
+            Responde y deja la escoba en el grupo
           </div>
           <h1 className="mt-1 text-[13px] font-semibold text-muted lg:mt-2 lg:text-base">
             Tests chilenos de humor: ¿flaite o cuico? Aquí no juzgamos (musho).

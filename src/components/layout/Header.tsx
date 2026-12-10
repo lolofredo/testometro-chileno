@@ -10,7 +10,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:box-content sm:px-6">
         <Link className="focus-ring inline-flex min-w-0 items-center gap-2 rounded-lg" href="/">
           <Gauge size={30} tone="dark" value={0.78} />
-          <span className="font-display text-[15px] uppercase leading-none sm:text-lg">
+          <span className="site-logo-text font-display text-[15px] uppercase leading-none [text-shadow:2px_2px_0_#17120f] sm:text-lg">
             Testómetro <span className="text-mustard">Chileno</span>
           </span>
         </Link>
