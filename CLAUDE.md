@@ -29,7 +29,7 @@ Sitio https://testometro.cl: tests de humor y cultura popular chilena. Next.js 1
   - `rotometro-original.ts`: 150 preguntas (intocable)
   - `rotometro-2.ts`: 50 preguntas
   - `cuicometro.ts`: 50 preguntas
-  - `chantometro.ts`: 50 preguntas (publicado el 2026-10-04)
+  - `chantometro.ts`: 50 preguntas (publicado el 2026-10-04). Desde la versión 1.1 (2026-12-10) abre con las 6 preguntas de más "sí" (`openingQuestions`); `displayOrder` sigue siendo el número de la lista, no la posición en pantalla (en bloques, solo en modo revisión, los números se ven salteados)
   - `farandulometro.ts`: 30 preguntas (experimento de largo frente a los de 50: reporte 9 de `events-report.sql`; en el catálogo con etiqueta "Nuevo", que lo pone primero en la home; color chicle)
   - `tests.ts`: lista de tests jugables (rutas, sitemap, rankings)
   - `test-catalog.ts`: tarjetas del catálogo

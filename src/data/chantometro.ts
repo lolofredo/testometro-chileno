@@ -53,13 +53,30 @@ const questionTexts = [
   "¿Adulteraste tests de COVID?"
 ] as const;
 
-const questions: TestQuestion[] = questionTexts.map((text, index) => ({
+// Arranque del test (versión 1.1, 2026-12-10, aprobado por Juan): abre con
+// las preguntas más reconocibles, las que más gente contesta con "sí" según
+// los contadores anónimos (voy saliendo 83%, lo estamos viendo 76%, recordar
+// una transferencia 74%, se me murió el celular 69%, aló aló 67%, te llamo
+// 64%). Antes abría con preguntas de 5% a 26% de "sí" y casi la mitad de los
+// que se iban lo hacían en las primeras 10. Las demás siguen en su orden.
+// Los números son los de la lista de arriba. displayOrder sigue siendo ese
+// número (las respuestas guardadas en el celular se anotan por displayOrder,
+// así que un test a medias no se desordena); la posición en pantalla es el
+// orden del arreglo, y es la que usan los contadores anónimos.
+const openingQuestions = [34, 9, 11, 22, 23, 30];
+
+const allQuestions: TestQuestion[] = questionTexts.map((text, index) => ({
   displayOrder: index + 1,
   originalNumber: String(index + 1),
   text,
   pointsYes: 1,
   pointsNo: 0
 }));
+
+const questions: TestQuestion[] = [
+  ...openingQuestions.map((number) => allQuestions[number - 1]),
+  ...allQuestions.filter((question) => !openingQuestions.includes(question.displayOrder))
+];
 
 export const chantometro: TestDefinition = {
   slug: "chantometro",
@@ -70,7 +87,9 @@ export const chantometro: TestDefinition = {
     "Cincuenta preguntas para medir tu nivel de chantería: excusas, humo, promesas que nadie pidió y plata que nunca llegó.",
   disclaimer:
     "Este test es una pieza de humor sobre cultura popular chilena. No representa una evaluación real de personas ni pretende diagnosticar nada más serio que ganas de reírse un rato. Las menciones a personas reales son sátira y preguntan por tu opinión; no afirman hechos.",
-  version: "1.0",
+  // 1.1: nuevo orden del arranque (los contadores anónimos van por
+  // posición, así que no se mezclan con los de la 1.0).
+  version: "1.1",
   questions,
   resultRanges: [
     {
