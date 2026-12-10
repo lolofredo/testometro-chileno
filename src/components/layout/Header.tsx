@@ -2,17 +2,16 @@ import Link from "next/link";
 import { Gauge } from "@/components/brand/Gauge";
 import { HeaderNav } from "./HeaderNav";
 
+// Encabezado azul petróleo (distinto del fondo claro de la página): marca a la
+// izquierda y dos links de texto a la derecha.
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 py-2 pl-4 pr-2 sm:box-content sm:px-6">
+    <header className="site-header sticky top-0 z-50 bg-petrol text-paper">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:box-content sm:px-6">
         <Link className="focus-ring inline-flex min-w-0 items-center gap-2 rounded-lg" href="/">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-ink">
-            <Gauge size={28} tone="dark" value={0.78} />
-          </span>
-          <span className="min-w-0 font-display uppercase leading-[0.92]">
-            <span className="block text-[14px] sm:text-lg">Testómetro</span>
-            <span className="block text-[10.5px] tracking-[0.05em] text-tomato sm:text-xs">Chileno</span>
+          <Gauge size={30} tone="dark" value={0.78} />
+          <span className="font-display text-[15px] uppercase leading-none sm:text-lg">
+            Testómetro <span className="text-mustard">Chileno</span>
           </span>
         </Link>
         <HeaderNav />

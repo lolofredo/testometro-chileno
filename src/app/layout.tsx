@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo_Black } from "next/font/google";
+import { Rubik } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ReviewModeBanner } from "@/components/analytics/ReviewModeBanner";
 import { CookieBanner } from "@/components/consent/CookieBanner";
@@ -16,11 +16,13 @@ import {
 
 export const metadata = defaultMetadata;
 
-// Archivo Black para los titulares (la misma de las imágenes para compartir).
-// Next la descarga al compilar y la sirve desde el sitio, sin pedir nada a Google.
-const displayFont = Archivo_Black({
+// Rubik (variable, 300 a 900) para titulares y texto, elegida por Juan el
+// 2026-12-10: los titulares van en 900 y en mayúsculas (clase `display`).
+// Next la descarga al compilar y la sirve desde el sitio, sin pedir nada a
+// Google. Las imágenes para compartir siguen con Archivo Black
+// (src/lib/share/fonts), que se ve parecida en esos tamaños.
+const siteFont = Rubik({
   subsets: ["latin"],
-  weight: "400",
   display: "swap",
   variable: "--font-display"
 });
@@ -31,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className={displayFont.variable} data-scroll-behavior="smooth" lang="es">
+    <html className={siteFont.variable} data-scroll-behavior="smooth" lang="es">
       <body className="min-h-screen font-sans antialiased">
         <ReviewModeBanner />
         <div className="flex min-h-screen flex-col">

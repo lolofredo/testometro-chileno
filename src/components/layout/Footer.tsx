@@ -18,6 +18,9 @@ export function Footer() {
           <Link className="focus-ring inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/rankings">
             Rankings
           </Link>
+          <Link className="focus-ring inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/memes">
+            Memes
+          </Link>
           <Link className="focus-ring inline-flex min-h-11 items-center underline-offset-4 hover:underline" href="/privacidad">
             Privacidad
           </Link>

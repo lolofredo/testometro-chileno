@@ -6,10 +6,12 @@ const config: Config = {
     extend: {
       colors: {
         ink: "#17120f",
-        paper: "#fff8e7",
-        canvas: "#fbf6ea",
+        // Encabezado (azul petróleo, elegido por Juan el 2026-12-10).
+        petrol: "#1f3a4a",
+        paper: "#fffdf8",
+        canvas: "#f4f3ef",
         muted: "#675d53",
-        soft: "#ece4d2",
+        soft: "#e6e4de",
         tomato: "#c8321d",
         mustard: "#f3b61f",
         mint: "#2bbf8a",
@@ -21,7 +23,8 @@ const config: Config = {
         "test-text": "var(--test-text, #c8321d)"
       },
       fontFamily: {
-        display: ["var(--font-display)", "Arial Black", "Helvetica Neue", "sans-serif"]
+        display: ["var(--font-display)", "Arial Black", "Helvetica Neue", "sans-serif"],
+        sans: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"]
       },
       boxShadow: {
         press: "0 12px 0 #17120f",

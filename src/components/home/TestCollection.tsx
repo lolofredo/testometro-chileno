@@ -33,60 +33,57 @@ function DoneStamp() {
   );
 }
 
-// Cuántos tests hizo esta persona en este celular, con un punto por test.
-export function CollectionCount({ cards }: { cards: TestCardData[] }) {
-  const done = useCompletedSlugs();
-  const doneCount = done ? cards.filter((card) => done.has(card.slug)).length : null;
-
+// Etiqueta chica de las tarjetas de la home ("Nuevo" o "Hecho").
+function TileTag({ children, accent = false }: { children: string; accent?: boolean }) {
   return (
-    <span className="flex items-center gap-2 text-[13px] font-extrabold">
-      {doneCount !== null ? `${doneCount} de ${cards.length}` : null}
-      <span aria-hidden="true" className="flex gap-1">
-        {cards.map((card) => (
-          <i
-            className={`h-2.5 w-[18px] rounded-[5px] border-2 border-test ${done?.has(card.slug) ? "bg-test" : ""}`}
-            key={card.slug}
-            style={testThemeStyle(card.slug)}
-          />
-        ))}
-      </span>
+    <span
+      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.05em] ${
+        accent ? "bg-ink text-paper" : "bg-ink/10 text-ink"
+      }`}
+    >
+      {children}
     </span>
   );
 }
 
-// Bloques de color de la home. `featuredSlug` se oculta en celular, porque
-// ahí el destacado ya aparece arriba en grande.
+// Tarjetas de la home, sin el destacado (que va al lado en grande): fondo
+// blanco con borde y una franja gris, sin el color del test (el color queda
+// para el destacado y para el modo juego), para que se vean sobrias y quepan
+// todas en la primera pantalla. Toda la
+// tarjeta es el link. Con un número impar de tests, la última va a lo ancho.
 export function TestTiles({ cards, featuredSlug }: { cards: TestCardData[]; featuredSlug?: string }) {
   const done = useCompletedSlugs();
-  const mobileCount = cards.filter((card) => card.slug !== featuredSlug).length;
+  const shown = cards.filter((card) => card.slug !== featuredSlug);
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      {cards.map((card, index) => {
+    <div className="grid h-full grid-cols-2 gap-2.5 lg:gap-4">
+      {shown.map((card, index) => {
         const isDone = Boolean(done?.has(card.slug));
-        const mobileIndex = cards.slice(0, index).filter((item) => item.slug !== featuredSlug).length;
-        const wideOnMobile = mobileCount % 2 === 1 && mobileIndex === mobileCount - 1;
+        const wide = shown.length % 2 === 1 && index === shown.length - 1;
         return (
           <Link
-            className={`focus-ring relative flex min-h-[164px] flex-col justify-between gap-2.5 rounded-2xl bg-test p-3.5 text-test-on transition hover:-translate-y-0.5 lg:min-h-[190px] lg:p-[18px] ${
-              card.slug === featuredSlug ? "hidden lg:flex" : ""
-            } ${wideOnMobile ? "col-span-2 min-h-0 lg:col-span-1 lg:min-h-[190px]" : ""}`}
+            className={`home-tile focus-ring relative flex min-h-[92px] flex-col justify-between gap-2 overflow-hidden rounded-xl border border-ink/15 bg-white p-3 pl-3.5 text-ink transition hover:-translate-y-0.5 hover:border-ink/40 lg:min-h-0 lg:p-5 lg:pl-6 ${
+              wide ? "col-span-2" : ""
+            }`}
             href={card.href}
             key={card.slug}
             style={testThemeStyle(card.slug)}
           >
-            {isDone ? <DoneStamp /> : null}
-            <h3 className={`display text-[19px] lg:text-[23px] ${isDone ? "mt-6" : ""}`}>{card.headline}</h3>
-            <div className={wideOnMobile ? "flex items-end justify-between gap-3 lg:block" : ""}>
-              <p className="text-[12.5px] font-extrabold leading-snug opacity-90">
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-ink/15 lg:w-1.5" />
+            <h3 className="display text-[15px] lg:text-[22px]">{card.headline}</h3>
+            <p className="flex items-center justify-between gap-2 text-[12px] font-bold text-muted lg:text-[13px]">
+              <span className="min-w-0 truncate">
                 {card.title}
-                <br />
-                {card.questionCount} preguntas · {card.durationLabel}
-              </p>
-              <p className={wideOnMobile ? "lg:mt-2" : "mt-2"}>
-                <ActionLabel done={isDone} />
-              </p>
-            </div>
+                <span className="hidden sm:inline"> · {card.durationLabel}</span>
+              </span>
+              {isDone ? (
+                <TileTag>Hecho</TileTag>
+              ) : card.label === "Nuevo" ? (
+                <TileTag accent>Nuevo</TileTag>
+              ) : (
+                <ArrowRight aria-hidden="true" className="shrink-0 text-ink" size={16} strokeWidth={2.8} />
+              )}
+            </p>
           </Link>
         );
       })}

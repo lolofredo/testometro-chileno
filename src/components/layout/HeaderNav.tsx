@@ -2,31 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Laugh, ListChecks, Trophy, type LucideIcon } from "lucide-react";
 
-const items: { href: string; label: string; Icon: LucideIcon }[] = [
-  { href: "/tests", label: "Tests", Icon: ListChecks },
-  { href: "/rankings", label: "Ranking", Icon: Trophy },
-  { href: "/memes", label: "Memes", Icon: Laugh }
+// Solo texto, sin íconos. Los memes quedan en el pie de página.
+const items = [
+  { href: "/tests", label: "Tests" },
+  { href: "/rankings", label: "Rankings" }
 ];
 
 export function HeaderNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex shrink-0 items-center gap-0.5 sm:gap-1">
-      {items.map(({ href, label, Icon }) => {
+    <nav className="flex shrink-0 items-center gap-1 sm:gap-2">
+      {items.map(({ href, label }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link
             aria-current={active ? "page" : undefined}
-            className={`focus-ring inline-flex min-h-12 min-w-[52px] flex-col items-center justify-center gap-[3px] rounded-[10px] px-1 text-[10px] font-extrabold uppercase tracking-[0.04em] sm:min-h-11 sm:flex-row sm:gap-2 sm:px-3.5 sm:text-[13px] ${
-              active ? "bg-ink text-paper" : "hover:bg-ink/5"
+            className={`focus-ring inline-flex min-h-11 items-center rounded-lg px-2.5 text-[13px] font-extrabold uppercase tracking-[0.04em] sm:px-3.5 sm:text-sm ${
+              active ? "text-paper underline decoration-mustard decoration-[3px] underline-offset-[6px]" : "text-paper/70 hover:text-paper"
             }`}
             href={href}
             key={href}
           >
-            <Icon aria-hidden="true" size={20} strokeWidth={2.4} />
             {label}
           </Link>
         );

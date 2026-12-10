@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { Gauge } from "@/components/brand/Gauge";
-import { FeaturedTest } from "@/components/home/FeaturedTest";
+import { HomeFeatured } from "@/components/home/HomeFeatured";
 import { ResumeCard } from "@/components/home/ResumeCard";
-import { CollectionCount, TestTiles } from "@/components/home/TestCollection";
-import { getOrderedTestCards, howItWorks } from "@/lib/tests/cards";
+import { TestTiles } from "@/components/home/TestCollection";
+import { getOrderedTestCards } from "@/lib/tests/cards";
 import { memes } from "@/data/memes";
 import { absoluteUrl, siteConfig, siteOgImage } from "@/lib/seo";
 
@@ -47,59 +46,43 @@ export default function HomePage() {
   const featuredMemes = memes.slice(0, 6);
 
   return (
-    <div className="px-4 pb-10 pt-3 sm:px-6 lg:pt-10">
-      <section className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[minmax(0,1fr)_470px] lg:items-center lg:gap-10">
-        {/* Titular: "Testómetro Chileno" sigue siendo el h1 para Google; la
-            pregunta es solo visual (no es título ni párrafo) y la frase de
-            "tests chilenos" sigue siendo el primer párrafo. */}
-        <div className="text-center lg:text-left">
-          <Gauge
-            className="mx-auto h-auto w-[196px] lg:mx-0 lg:w-[380px]"
-            size={380}
-            sweep
-            ticks
-            value={0.72}
-          />
-          <h1 className="mt-2 text-xs font-black uppercase tracking-[0.09em] text-muted lg:mt-4 lg:text-[13px]">
-            Testómetro Chileno
-          </h1>
-          <div className="display mt-1.5 text-[34px] sm:text-5xl lg:text-[66px]">
-            ¿Cuánto <span className="text-tomato">marcas</span> tú?
-          </div>
-          <p className="mx-auto mt-2 max-w-md text-[15px] font-semibold leading-snug text-muted lg:mx-0 lg:mt-4 lg:text-[19px]">
-            Tests chilenos de humor. Sí o no, 3 minutos, sin registro.
+    <div className="px-4 pb-10 pt-4 sm:px-6 lg:pt-8">
+      {/* Primera pantalla: todos los tests a la vista, con el más jugado en
+          grande. El h1 es la frase de "tests chilenos de humor" (lo que la
+          gente busca); la marca va en el título de la página y en el logo. */}
+      <section className="mx-auto max-w-6xl">
+        <div className="mb-3 lg:mb-5">
+          <p className="text-[11px] font-black uppercase tracking-[0.09em] text-muted lg:text-xs">
+            Si no te gusta, anda al Sernac
           </p>
+          <div className="display mt-1 text-[24px] sm:text-4xl lg:text-[44px]">
+            Responde, comparte y <span className="text-tomato">compárate</span>
+          </div>
+          <h1 className="mt-1 text-[13px] font-semibold text-muted lg:mt-2 lg:text-base">
+            Tests chilenos de humor: ¿flaite o cuico? Aquí no juzgamos (musho).
+          </h1>
         </div>
 
-        <div className="grid gap-3.5">
-          <FeaturedTest card={featured} />
+        <div className="mb-3 empty:hidden">
           <ResumeCard tests={resumeTests} />
         </div>
-      </section>
 
-      <section className="mx-auto mt-8 max-w-6xl lg:mt-12">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="display text-lg lg:text-2xl">Tu colección</h2>
-          <CollectionCount cards={cards} />
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-4">
+          <HomeFeatured card={featured} />
+          <TestTiles cards={cards} featuredSlug={featured.slug} />
         </div>
-        <TestTiles cards={cards} featuredSlug={featured.slug} />
-        <Link
-          className="focus-ring mt-3 inline-flex min-h-11 items-center gap-2 text-[13px] font-black uppercase underline decoration-2 underline-offset-4"
-          href="/tests"
-        >
-          Ver todos los tests
-          <ArrowRight aria-hidden="true" size={16} strokeWidth={2.8} />
-        </Link>
 
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-          {howItWorks.map((step, index) => (
-            <li className="border-t-[3px] border-ink pt-3" key={step}>
-              <span className="display block text-[26px]">{index + 1}</span>
-              <span className="text-base font-bold">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-1 flex items-center justify-between gap-3 lg:mt-2">
+          <Link
+            className="focus-ring inline-flex min-h-11 items-center gap-2 text-[13px] font-black uppercase underline decoration-2 underline-offset-4"
+            href="/tests"
+          >
+            Ver todos los tests
+            <ArrowRight aria-hidden="true" size={16} strokeWidth={2.8} />
+          </Link>
+        </div>
       </section>
+
 
       <section className="mx-auto mt-12 max-w-6xl">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
