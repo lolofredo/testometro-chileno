@@ -25,6 +25,9 @@ export type TestDefinition = {
   title: string;
   eyebrow: string;
   subtitle: string;
+  // Título para Google y la pestaña, si debe ser distinto de
+  // "<test> | Test chileno de humor" (el layout agrega " | Testómetro Chileno").
+  seoTitle?: string;
   description: string;
   disclaimer: string;
   version: string;

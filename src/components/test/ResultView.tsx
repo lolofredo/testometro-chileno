@@ -149,12 +149,12 @@ export function ResultView({
 
   return (
     <GameScreen testSlug={test.slug}>
-      <GameTopBar center={test.title} exitHref="/" exitLabel="Testómetro" />
+      <GameTopBar center={test.title} exitHref="/" exitLabel="Testómetro" wide />
 
       <div className="mx-auto grid w-full max-w-xl gap-4 px-4 pb-6 sm:max-w-5xl sm:grid-cols-2 sm:items-start sm:gap-6 sm:pt-4">
         <div className="grid gap-4">
-          <section className="text-center">
-            <div className="rounded-t-[180px] rounded-b-[22px] bg-paper px-4 pb-4 pt-6 text-ink">
+          <section className="rounded-[22px] border-[3px] border-test bg-white px-4 pb-6 pt-6 text-center text-ink shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)] sm:px-6">
+            <div>
               <Gauge
                 className="mx-auto h-auto w-[250px]"
                 size={250}
@@ -167,16 +167,16 @@ export function ResultView({
                 <span className="text-2xl">/{bounds.max}</span>
               </p>
             </div>
-            <p className="mt-5 text-xs font-black uppercase tracking-[0.09em]">
+            <p className="mt-5 text-xs font-black uppercase tracking-[0.09em] text-muted">
               {named ? `${session.nickname} es oficialmente` : "Eres oficialmente"}
             </p>
-            <h1 className="display mt-2 text-[38px] sm:text-5xl">{result.title}</h1>
+            <h1 className="display mt-2 text-[38px] text-test-text sm:text-5xl">{result.title}</h1>
             <p className="mt-3 text-[15.5px] font-semibold leading-relaxed">{result.description}</p>
           </section>
 
           {/* Solo con 50 resultados o más en el test, y si no da 0%. */}
           {adjective && percentile !== null && percentile >= 1 ? (
-            <p className="rounded-xl border-2 border-dashed border-test-on px-3 py-2.5 text-center text-sm font-bold">
+            <p className="rounded-xl border-2 border-dashed border-ink/30 px-3 py-2.5 text-center text-sm font-bold">
               Más {adjective} que el{" "}
               <span className="font-display text-lg underline decoration-[3px] underline-offset-[3px]">
                 {percentile}%

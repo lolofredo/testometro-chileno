@@ -17,7 +17,7 @@ export function QuestionRow({
 }) {
   return (
     <div
-      className={`scroll-mt-28 rounded-[14px] bg-paper p-3 pl-3.5 text-ink ${
+      className={`scroll-mt-28 rounded-[14px] border border-ink/15 bg-white p-3 pl-3.5 text-ink ${
         missing ? "outline-dashed outline-[3px] outline-offset-[3px] outline-ink" : ""
       }`}
       id={`pregunta-${question.displayOrder}`}

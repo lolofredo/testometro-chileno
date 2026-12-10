@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, Trophy } from "lucide-react";
-import { GaugeDial } from "@/components/brand/GaugeDial";
+import { Gauge } from "@/components/brand/Gauge";
 import { TrackCoverView } from "@/components/share/SharedResultTracking";
 import { getTestBySlug } from "@/data/tests";
 import { getTestHeadline } from "@/lib/share/share-copy";
@@ -116,22 +116,22 @@ export default async function TestDetailPage({ params }: PageProps) {
           __html: JSON.stringify(getTestJsonLd(test))
         }}
       />
-      <section className="bg-test text-test-on">
-        <div className="mx-auto grid max-w-3xl justify-items-center gap-3 px-4 pb-6 pt-5 text-center sm:pb-10 sm:pt-8">
-          <GaugeDial size={200} sweep value={0.8} />
+      {/* Portada (dirección A del 2026-12-10): tarjeta blanca con borde del
+          color del test, el nombre como título y la pregunta como bajada. */}
+      <section className="mx-auto max-w-3xl px-4 pt-4 sm:pt-8">
+        <div className="grid justify-items-center gap-3 rounded-[22px] border-[3px] border-test bg-white px-5 pb-6 pt-6 text-center shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)] sm:px-8 sm:pb-8">
+          <Gauge className="h-auto w-[190px]" size={190} sweep ticks value={0.8} />
+          <p className="text-[11px] font-black uppercase tracking-[0.09em] text-muted sm:text-xs">
+            {test.questions.length} preguntas · {getDurationLabel(test)}
+          </p>
           <h1>
-            <span className="block text-[11px] font-black uppercase tracking-[0.09em] sm:text-xs">
-              {test.title}
-            </span>
-            <span className="display mt-2 block text-[36px] sm:text-6xl">
+            <span className="display block text-[38px] sm:text-6xl">{test.title}</span>
+            <span className="mt-1 block text-lg font-extrabold text-ink/80 sm:text-2xl">
               {getTestHeadline(test.slug, test.title)}
             </span>
           </h1>
-          <p className="text-sm font-bold">
-            {getDurationLabel(test)}
-          </p>
           <Link
-            className="focus-ring mt-1 flex min-h-[54px] w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-paper px-6 text-[15px] font-black uppercase tracking-[0.03em] text-ink shadow-lift transition hover:-translate-y-0.5"
+            className="focus-ring mt-2 flex min-h-[54px] w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-test px-6 text-[15px] font-black uppercase tracking-[0.03em] text-test-on shadow-lift transition hover:-translate-y-0.5"
             href={`/tests/${test.slug}/start`}
           >
             Empezar

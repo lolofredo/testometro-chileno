@@ -295,7 +295,7 @@ export function TestPlayer({ test }: { test: TestDefinition }) {
 
   return (
     <GameScreen testSlug={test.slug}>
-      <div className="sticky top-0 z-10 bg-test pb-3">
+      <div className="sticky top-0 z-10 bg-canvas pb-3">
         <GameTopBar
           center={test.title}
           exitHref={exitHref}

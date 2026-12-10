@@ -67,7 +67,7 @@ export function TestStarter({
       <GameTopBar center={title} exitHref={`/tests/${slug}`} />
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center p-4">
         {resume ? (
-          <div className="grid gap-3.5 rounded-[18px] bg-paper p-5 text-ink">
+          <div className="grid gap-3.5 rounded-[18px] border-[3px] border-test bg-white p-5 text-ink">
             <p className="text-[11px] font-black uppercase tracking-[0.09em] text-test-text">
               Sigue donde quedaste
             </p>

@@ -68,18 +68,9 @@ export function OneByOne({
   if (!question) return null;
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pb-[max(20px,env(safe-area-inset-bottom))] lg:justify-center">
-      <div aria-hidden="true" className="min-h-0 flex-1 overflow-hidden pt-5 lg:flex-none lg:pb-4">
-        <span
-          className="block font-display text-[150px] leading-[0.8] tracking-[-0.03em] sm:text-[180px]"
-          style={{ color: "transparent", WebkitTextStroke: "3px var(--test-on)", opacity: 0.45 }}
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-
+    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 pb-[max(20px,env(safe-area-inset-bottom))] pt-4">
       <div className="grid gap-3.5">
-        <div className="rounded-[18px] bg-paper p-5 pb-6 text-ink shadow-[0_8px_0_#17120f]">
+        <div className="min-h-[150px] rounded-[18px] border-[3px] border-test bg-white p-5 pb-6 text-ink shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)] sm:p-6">
           <p className="text-[11px] font-black uppercase tracking-[0.09em] text-test-text">
             Pregunta {index + 1} de {total}
           </p>
@@ -94,8 +85,8 @@ export function OneByOne({
             return (
               <button
                 aria-pressed={current === value}
-                className={`focus-ring h-[92px] rounded-2xl font-display text-[32px] uppercase transition-colors ${
-                  selected ? "bg-paper text-ink ring-[3px] ring-inset ring-ink" : "bg-ink text-paper"
+                className={`focus-ring h-[84px] rounded-2xl font-display text-[30px] uppercase transition-colors ${
+                  selected ? "bg-test text-test-on ring-[3px] ring-inset ring-ink" : "bg-ink text-paper hover:bg-ink/90"
                 }`}
                 key={value}
                 onClick={() => answer(value)}
@@ -117,7 +108,7 @@ export function OneByOne({
             <ChevronLeft aria-hidden="true" size={18} strokeWidth={2.8} />
             Anterior
           </button>
-          <span className="font-bold normal-case tracking-normal opacity-75">Se guarda solo</span>
+          <span className="font-bold normal-case tracking-normal text-muted">Se guarda solo</span>
         </div>
       </div>
     </div>

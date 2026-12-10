@@ -31,6 +31,11 @@ const invitations: Record<string, Invitation> = {
     question: "¿Y tú qué tan farandulero eres?",
     cta: "Hacer el Farandulómetro",
     adjective: "farandulero"
+  },
+  chilenometro: {
+    question: "¿Y tú qué tan chileno eres?",
+    cta: "Hacer el Chilenómetro",
+    adjective: "chileno"
   }
 };
 

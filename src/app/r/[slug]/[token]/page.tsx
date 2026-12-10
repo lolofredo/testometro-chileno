@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GaugeDial } from "@/components/brand/GaugeDial";
+import { Gauge } from "@/components/brand/Gauge";
 import { SharedStickyCta, ShareCtaLink, TrackSharedOpen } from "@/components/share/SharedResultTracking";
 import { tests } from "@/data/tests";
 import { getSharedResult } from "@/lib/share/result-link";
@@ -92,25 +92,31 @@ export default async function SharedResultPage({ params }: PageProps) {
       <TrackSharedOpen testSlug={test.slug} />
 
       <div className="mx-auto grid max-w-xl gap-4 px-4 py-5 sm:py-10">
-        <section className="rounded-[20px] bg-test p-[18px] text-center text-test-on">
-          <p className="text-[11px] font-black uppercase tracking-[0.09em]">
+        <section className="rounded-[22px] border-[3px] border-test bg-white p-[18px] text-center text-ink shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)]">
+          <p className="text-[11px] font-black uppercase tracking-[0.09em] text-muted">
             {named ? `${nickname} hizo el ${test.title}` : `Resultado del ${test.title}`}
           </p>
           <div className="mt-3">
-            <GaugeDial size={190} sweep value={(score - bounds.min) / Math.max(1, bounds.max - bounds.min)} />
+            <Gauge
+              className="mx-auto h-auto w-[200px]"
+              size={200}
+              sweep
+              ticks
+              value={(score - bounds.min) / Math.max(1, bounds.max - bounds.min)}
+            />
           </div>
-          {named ? (
-            <p className="mt-1 text-[11px] font-black uppercase tracking-[0.09em]">y es oficialmente</p>
-          ) : null}
-          <h1 className="display mt-1.5 text-[30px] sm:text-4xl">{result.title}</h1>
-          <p className="mt-3 inline-flex items-baseline rounded-full bg-paper px-3.5 py-1.5 font-display text-[22px] text-ink">
+          <p className="mt-1 font-display text-[44px] leading-[0.9]">
             {score}
-            <span className="text-[13px]">/{bounds.max}</span>
+            <span className="text-lg">/{bounds.max}</span>
           </p>
+          {named ? (
+            <p className="mt-3 text-[11px] font-black uppercase tracking-[0.09em] text-muted">y es oficialmente</p>
+          ) : null}
+          <h1 className="display mt-1.5 text-[30px] text-test-text sm:text-4xl">{result.title}</h1>
           <p className="mt-3 font-semibold">{result.description}</p>
         </section>
 
-        <section className="grid gap-3 rounded-[18px] bg-white p-[18px] text-center" id="invitacion">
+        <section className="grid gap-3 rounded-[18px] border border-ink/15 bg-white p-[18px] text-center" id="invitacion">
           <p className="display text-2xl sm:text-3xl">{invitation.question}</p>
           <ShareCtaLink
             sharedTestSlug={test.slug}
@@ -133,7 +139,7 @@ export default async function SharedResultPage({ params }: PageProps) {
                 <ShareCtaLink
                   sharedTestSlug={test.slug}
                   key={item.slug}
-                  className="focus-ring flex min-h-[52px] items-center justify-between gap-3 rounded-2xl bg-test px-4 py-3 text-sm font-black uppercase text-test-on"
+                  className="focus-ring flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border border-ink/15 border-l-[6px] border-l-test bg-white px-4 py-3 text-sm font-black uppercase text-ink transition duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_-10px_rgba(23,18,15,0.35)]"
                   href={`/tests/${item.slug}`}
                   style={testThemeStyle(item.slug)}
                 >

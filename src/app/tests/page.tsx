@@ -8,14 +8,17 @@ import { absoluteUrl, siteConfig, siteOgImage } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Tests chilenos | Rotómetro, Cuicómetro, Chantómetro y cultura popular chilena",
   description:
-    "Catálogo de tests chilenos de humor y cultura popular chilena: Rotómetro Original, Rotómetro 2.0, Cuicómetro, Chantómetro, Farandulómetro y futuros tests del Testómetro Chileno.",
+    "Catálogo de tests chilenos de humor y cultura popular chilena: Rotómetro Original, Rotómetro 2.0, Cuicómetro, Chantómetro, Farandulómetro, Chilenómetro y futuros tests del Testómetro Chileno.",
   keywords: [
     ...siteConfig.keywords,
     "tests chilenos",
     "test chileno",
     "qué tan roto eres",
     "qué tan cuico eres",
-    "qué tan farandulero eres"
+    "qué tan farandulero eres",
+    "Chilenómetro",
+    "qué tan chileno eres",
+    "test de chilenidad"
   ],
   alternates: {
     canonical: absoluteUrl("/tests")
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tests chilenos | Testómetro Chileno",
     description:
-      "Tests de cultura popular chilena, humor chileno, Rotómetro, Cuicómetro, Chantómetro y Farandulómetro.",
+      "Tests de cultura popular chilena, humor chileno, Rotómetro, Cuicómetro, Chantómetro, Farandulómetro y Chilenómetro.",
     url: absoluteUrl("/tests"),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

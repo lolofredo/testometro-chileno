@@ -88,7 +88,7 @@ export function StickyWhatsAppBar(props: ShareInput) {
   if (shareSectionReached) return null;
 
   return (
-    <div className="sticky bottom-[var(--cookie-bar,0px)] z-20 bg-test px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 sm:hidden">
+    <div className="sticky bottom-[var(--cookie-bar,0px)] z-20 border-t border-ink/10 bg-canvas/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:hidden">
       <a
         className="focus-ring flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 text-sm font-black uppercase text-ink shadow-lift"
         href={whatsappHref}
@@ -177,7 +177,7 @@ export function ShareButtons(props: ShareInput & { title: string }) {
     "focus-ring inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] border-2 border-ink px-1 text-[11px] font-black uppercase";
 
   return (
-    <section className="rounded-[18px] bg-paper p-4 text-ink sm:p-5" id={shareSectionId}>
+    <section className="rounded-[18px] border border-ink/15 bg-white p-4 text-ink sm:p-5" id={shareSectionId}>
       <p className="display text-[20px] sm:text-2xl">{title}</p>
 
       {/* La misma imagen que verán en WhatsApp o X. Sin next/image: ya es

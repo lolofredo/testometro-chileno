@@ -3,6 +3,7 @@ import { rotometro2 } from "./rotometro-2";
 import { cuicometro } from "./cuicometro";
 import { chantometro } from "./chantometro";
 import { farandulometro } from "./farandulometro";
+import { chilenometro } from "./chilenometro";
 
 export type CatalogTest = {
   slug: string;
@@ -81,9 +82,7 @@ export const catalogTests: CatalogTest[] = [
   {
     slug: farandulometro.slug,
     title: farandulometro.title,
-    // "Nuevo" lo destaca y lo pone primero en la home; volver a "Disponible"
-    // cuando deje de ser novedad.
-    label: "Nuevo",
+    label: "Disponible",
     description: farandulometro.description,
     theme: "Farándula chilena",
     rankingDescription:
@@ -93,6 +92,22 @@ export const catalogTests: CatalogTest[] = [
     blocks: 3,
     href: `/tests/${farandulometro.slug}`,
     rankingHref: `/rankings#ranking-${farandulometro.slug}`
+  },
+  {
+    slug: chilenometro.slug,
+    title: chilenometro.title,
+    // "Nuevo" sale como chip en su tarjeta (el destacado es el Cuicómetro);
+    // volver a "Disponible" cuando deje de ser novedad.
+    label: "Nuevo",
+    description: chilenometro.description,
+    theme: "Chilenidad",
+    rankingDescription:
+      "Ranking público del Chilenómetro, conectado a los resultados que la gente decide publicar.",
+    status: "available",
+    questionCount: chilenometro.questions.length,
+    blocks: 3,
+    href: `/tests/${chilenometro.slug}`,
+    rankingHref: `/rankings#ranking-${chilenometro.slug}`
   }
 ];
 

@@ -63,7 +63,7 @@ export function TestTiles({ cards, featuredSlug }: { cards: TestCardData[]; feat
         const wide = shown.length % 2 === 1 && index === shown.length - 1;
         return (
           <Link
-            className={`home-tile focus-ring relative flex min-h-[92px] flex-col justify-between gap-2 overflow-hidden rounded-xl border border-ink/15 bg-white p-3 pl-3.5 text-ink transition hover:-translate-y-0.5 hover:border-ink/40 lg:min-h-0 lg:p-5 lg:pl-6 ${
+            className={`home-tile focus-ring relative flex min-h-[92px] flex-col justify-between gap-2 overflow-hidden rounded-xl border border-ink/15 bg-white p-3 pl-3.5 text-ink transition duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_-10px_rgba(23,18,15,0.35)] hover:border-ink/40 lg:min-h-0 lg:p-5 lg:pl-6 ${
               wide ? "col-span-2" : ""
             }`}
             href={card.href}
@@ -71,12 +71,12 @@ export function TestTiles({ cards, featuredSlug }: { cards: TestCardData[]; feat
             style={testThemeStyle(card.slug)}
           >
             <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-ink/15 lg:w-1.5" />
-            <h3 className="display text-[15px] lg:text-[22px]">{card.headline}</h3>
+            <h3>
+              <span className="display block text-[15px] leading-tight lg:text-[22px]">{card.title}</span>
+              <span className="mt-1 block text-[12.5px] font-bold leading-snug text-ink/75 lg:text-[15px]">{card.headline}</span>
+            </h3>
             <p className="flex items-center justify-between gap-2 text-[12px] font-bold text-muted lg:text-[13px]">
-              <span className="min-w-0 truncate">
-                {card.title}
-                <span className="hidden sm:inline"> · {card.durationLabel}</span>
-              </span>
+              <span className="min-w-0 truncate">{card.durationLabel}</span>
               {isDone ? (
                 <TileTag>Hecho</TileTag>
               ) : card.label === "Nuevo" ? (
@@ -104,7 +104,7 @@ export function TestRows({ cards }: { cards: TestCardData[] }) {
         const featured = card.slug === featuredSlug;
         return (
           <Link
-            className={`focus-ring relative flex items-end justify-between gap-3 overflow-hidden rounded-2xl bg-white p-4 pl-5 text-ink transition hover:-translate-y-0.5 sm:p-5 sm:pl-6 ${
+            className={`focus-ring relative flex items-end justify-between gap-3 overflow-hidden rounded-2xl bg-white p-4 pl-5 text-ink transition duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_-10px_rgba(23,18,15,0.35)] sm:p-5 sm:pl-6 ${
               featured ? "border-[3px] border-test" : "border border-ink/15 hover:border-ink/40"
             }`}
             href={card.href}
@@ -115,9 +115,10 @@ export function TestRows({ cards }: { cards: TestCardData[] }) {
             {isDone ? <DoneStamp /> : null}
             <div className="min-w-0">
               <h2>
-                <span className={`display block text-[20px] sm:text-[26px] ${isDone ? "pr-16" : ""}`}>{card.headline}</span>
-                <span className="mt-1.5 block text-[13px] font-bold text-muted">
-                  {card.title} · {card.durationLabel}
+                <span className={`display block text-[20px] sm:text-[26px] ${isDone ? "pr-16" : ""}`}>{card.title}</span>
+                <span className="mt-1 block text-[14px] font-extrabold text-ink/80 sm:text-base">{card.headline}</span>
+                <span className="mt-1 block text-[13px] font-bold text-muted">
+                  {card.durationLabel}
                   {featured ? ` · ${featuredBadge}` : card.label === "Nuevo" ? " · Nuevo" : ""}
                 </span>
               </h2>

@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Testómetro Chileno",
   fullName: "Testómetro Chileno",
   description:
-    "Tests chilenos de humor, cultura popular chilena, memes, nostalgia, Rotómetro, Cuicómetro, Chantómetro, Farandulómetro y rarezas del Chile actual.",
+    "Tests chilenos de humor, cultura popular chilena, memes, nostalgia, Rotómetro, Cuicómetro, Chantómetro, Farandulómetro, Chilenómetro y rarezas del Chile actual.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://testometro.cl",
   locale: "es_CL",
   author: "Testómetro Chileno",
@@ -27,6 +27,10 @@ export const siteConfig = {
     "Farandulómetro",
     "qué tan chanta eres",
     "qué tan farandulero eres",
+    "Chilenómetro",
+    "qué tan chileno eres",
+    "test de chilenidad",
+    "test de chileno",
     "qué tan cuico eres",
     "qué tan roto eres",
     "chilenidad",
@@ -105,7 +109,7 @@ export const defaultMetadata: Metadata = {
 
 export function getTestMetadata(test: TestDefinition): Metadata {
   const path = `/tests/${test.slug}`;
-  const title = `${test.title} | Test chileno de humor`;
+  const title = test.seoTitle ?? `${test.title} | Test chileno de humor`;
   const description = test.description;
 
   return {

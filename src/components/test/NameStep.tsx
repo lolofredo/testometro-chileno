@@ -31,7 +31,7 @@ export function NameStep({
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-3 px-4 pb-[max(20px,env(safe-area-inset-bottom))] pt-4">
-      <form className="grid gap-3.5 rounded-[18px] bg-paper p-5 text-ink" onSubmit={submit}>
+      <form className="grid gap-3.5 rounded-[18px] border-[3px] border-test bg-white p-5 text-ink shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)]" onSubmit={submit}>
         <p className="text-[11px] font-black uppercase tracking-[0.09em] text-test-text">
           ¡Listo! Tu resultado ya está
         </p>

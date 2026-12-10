@@ -13,19 +13,19 @@ export function HomeFeatured({ card }: { card: TestCardData }) {
 
   return (
     <article
-      className="home-featured relative grid h-full content-between gap-2.5 overflow-hidden rounded-[18px] border-[3px] border-test bg-white p-4 text-ink sm:gap-3 sm:p-7 lg:p-8"
+      className="home-featured relative grid h-full content-between gap-2.5 overflow-hidden rounded-[18px] border-[3px] border-test bg-white p-4 text-ink transition duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_rgba(23,18,15,0.35)] sm:gap-3 sm:p-7 lg:p-8"
       style={testThemeStyle(card.slug)}
     >
       <p className="flex items-center gap-2">
         <span className="rounded-full bg-test px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.06em] text-test-on">
           {label}
         </span>
-        <span className="text-[11px] font-black uppercase tracking-[0.09em] text-muted">{card.title}</span>
+        <span className="text-[11px] font-black uppercase tracking-[0.09em] text-muted">{card.durationLabel}</span>
       </p>
-      <h2 className="display text-[26px] sm:text-[44px] lg:text-[52px]">{card.headline}</h2>
-      <p className="text-sm font-bold text-muted">
-        {card.durationLabel}
-      </p>
+      <h2>
+        <span className="display block text-[30px] sm:text-[48px] lg:text-[56px]">{card.title}</span>
+        <span className="mt-1 block text-[17px] font-extrabold text-ink/80 sm:text-xl lg:text-2xl">{card.headline}</span>
+      </h2>
       <div className="flex flex-row items-center gap-4 sm:gap-5">
         <Link
           className="home-featured-cta focus-ring flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-test px-6 text-[15px] font-black uppercase tracking-[0.03em] text-test-on shadow-lift transition hover:-translate-y-0.5 sm:min-h-[54px]"

@@ -14,7 +14,8 @@ const dataFiles = [
   ["../src/data/rotometro-2.ts", "rotometro2"],
   ["../src/data/cuicometro.ts", "cuicometro"],
   ["../src/data/chantometro.ts", "chantometro"],
-  ["../src/data/farandulometro.ts", "farandulometro"]
+  ["../src/data/farandulometro.ts", "farandulometro"],
+  ["../src/data/chilenometro.ts", "chilenometro"]
 ];
 
 const quote = (value) => `'${String(value).replace(/'/g, "''")}'`;

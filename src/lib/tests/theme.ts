@@ -23,7 +23,8 @@ const colorBySlug: Record<string, TestColorName> = {
   cuicometro: "mostaza",
   "rotometro-2": "menta",
   "rotometro-original": "azul",
-  farandulometro: "chicle"
+  farandulometro: "chicle",
+  chilenometro: "vino"
 };
 
 const ink = "#17120f";
