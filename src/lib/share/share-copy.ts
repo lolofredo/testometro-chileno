@@ -43,10 +43,6 @@ export function getInvitation(testSlug: string, testTitle: string): Invitation {
   );
 }
 
-// Tests cuyo `shareText` de cada grupo es una frase escrita para compartir.
-// Los demás tienen "Obtuve X en el Y" y usan el formato general.
-const testsWithSharePhrases = new Set(["rotometro-2", "cuicometro", "chantometro", "farandulometro"]);
-
 // Pregunta principal del test, sin el "¿Y tú": "¿Qué tan chanta eres?".
 export function getTestHeadline(testSlug: string, testTitle: string) {
   const { question, headline } = getInvitation(testSlug, testTitle);
@@ -63,14 +59,9 @@ export function getShareText(input: {
 }) {
   const { question } = getInvitation(input.testSlug, input.testTitle);
 
-  // Formato decidido por Juan el 2026-12-10, sin emoji y con el título del
-  // resultado en vez del puntaje (el puntaje sigue en la imagen):
-  // «Me tiro el peo más arriba del poto.» Saqué «Un Kike Morandé cualquiera»
-  // en el Cuicómetro. ¿Y tú qué tan cuico eres?
-  // El "¿Y tú…?" lo agrega siempre el sitio: las frases no deben traerlo.
-  if (testsWithSharePhrases.has(input.testSlug)) {
-    return `«${input.sharePhrase}» Saqué «${input.resultTitle}» en el ${input.testTitle}. ${question}`;
-  }
-
+  // Formato decidido por Juan el 2026-12-10: solo el título del resultado, sin
+  // frase, sin emoji y sin puntaje (el puntaje sigue en la imagen), igual para
+  // todos los tests: Saqué «Cuico a medias» en el Cuicómetro. ¿Y tú qué tan
+  // cuico eres? El campo `shareText` de cada grupo ya no se usa.
   return `Saqué «${input.resultTitle}» en el ${input.testTitle}. ${question}`;
 }

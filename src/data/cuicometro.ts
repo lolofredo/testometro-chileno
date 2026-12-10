@@ -78,71 +78,78 @@ export const cuicometro: TestDefinition = {
       groupNumber: 1,
       minScore: 0,
       maxScore: 5,
-      title: "¿Infiltrado popular?",
+      title: "Chancho en misa",
       shortLabel: "0 a 5",
       description:
-        "¿Está seguro de que era candidato al cuicómetro? Si así lo piensa, le advierto: sus amistades finas no lo quieren cerca. Definitivamente usted no está al nivel de ellos, y ellos lo saben. Por favor abra los ojos.",
-      shareText: "Infiltrado popular. Mis amigos finos ya sospechan."
+        "Seamos honestos: este test no es tu hábitat. Si algún día te invitan a Zapallar, va a ser para que les cuentes cómo es la vida real.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 2,
       minScore: 6,
       maxScore: 12,
-      title: "Cuico funcional de baja intensidad",
+      title: "Cuico a medias",
       shortLabel: "6 a 12",
       description:
-        "Hay señales, pero todavía son administrables. A lo mejor usted piensa que puede pasar piola en cualquier ambiente, pero tenga cuidado. Cuando usted se hace el sencillo, la gente detecta su cuna.",
-      shareText: "Cuico de baja intensidad. Paso piola, creo."
+        "Eres cuico a medias: cuico por linaje y flaite por elección. Buena combinación, aunque peligrosa.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 3,
       minScore: 13,
       maxScore: 20,
-      title: "Cuico de fin de semana",
+      title: "Cuico a crédito",
       shortLabel: "13 a 20",
       description:
-        "Usted no vive completamente en el cuiquerío, pero lo visita con frecuencia. Déjeme advertirle: si piensa que no es cuico por no serlo 24/7, está equivocado. Es un cuico intermitente, pero reconocible.",
-      shareText: "Cuico solo los fines de semana. De lunes a viernes, normal."
+        "Vas bien, pero tu cuiquería todavía no está pagada. Un mes sin sueldo y vuelves a ser gente normal.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 4,
       minScore: 21,
       maxScore: 28,
-      title: "Cuico certificado por la Cato",
+      title: "Cuico oficial",
       shortLabel: "21 a 28",
       description:
-        "Aquí el cuicómetro no miente: usted está certificado. Probablemente su presencia no sea bienvenida en sectores populares, aunque no los conozca. Con acción inmediata, podría popularizarse.",
-      shareText: "Cuico certificado por la Cato. Tengo el diploma."
+        "Ya es oficial: tienes menos calle que una pantufla. Te quieren igual, pero cuando dices \"yo soy súper normal\", nadie te cree.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 5,
       minScore: 29,
       maxScore: 36,
-      title: "Cuico de lago",
+      title: "Cuico nivel avanzado",
       shortLabel: "29 a 36",
       description:
-        "Esto comienza a ser serio. Hay gente que lo escucha hablar, y piensa por dentro \"¿y este hueón no se dará cuenta?\". Se recomienda conocer la vega o Lo Valledor, ojalá disfrazado. No prometemos resultados.",
-      shareText: "Cuico de lago. La Vega la conozco por fotos."
+        "Ya vas en nivel avanzado: tu cuiquería no se nota, se huele. La gente normal te quiere, pero cuando llegas habla más bajito y se arregla el pelo.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 6,
       minScore: 37,
       maxScore: 44,
-      title: "Cuico patrimonial / aristócrata",
+      title: "Riesgo de expropiación",
       shortLabel: "37 a 44",
       description:
-        "Al parecer su cuiquerío es estructural, heredado y muy difícil de revertir. Aunque usted no se dé cuenta, la gente se aburre y se cansa al verlo. Es prácticamente imposible que usted sea una persona normal.",
-      shareText: "Cuico patrimonial. Es heredado, no es culpa mía."
+        "Ojo, que en las sobremesas ya se habla de tu patrimonio, y no precisamente con cariño. Estás a un paso de que un diputado te use de ejemplo en su discurso.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 7,
       minScore: 45,
       maxScore: 50,
-      title: "Cuico de Gran Reserva del Club de Golf",
+      title: "Expropiación inminente",
       shortLabel: "45 a 50",
       description:
-        "Esto no es divertido. Usted es un desagrado. A cada lugar que va, usted incomoda a la gente decente y normal. Se ruega POR FAVOR que considere irse fuera del país, total no le cuesta nada.",
-      shareText: "Gran Reserva del Club de Golf. Me pidieron que me fuera del país."
+        "La expropiación ya viene en camino. Ni se te ocurra salir en Forbes: es cosa de tiempo para que alguien pregunte de dónde salió tanto fundo.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     }
   ]
 };

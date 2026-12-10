@@ -77,31 +77,34 @@ export const rotometro2: TestDefinition = {
       groupNumber: 1,
       minScore: 0,
       maxScore: 5,
-      title: "Fino y elegante",
+      title: "Santito de yeso",
       shortLabel: "0 a 5",
       description:
-        "Usted pasó por el Rotómetro 2.0 sin mancharse. El sistema no sabe si está frente a una persona civilizada o alguien que mintió con un descaro preocupante. Si fue honesto, siga así.",
-      shareText: "Fino y elegante. O mentí con un descaro preocupante."
+        "Nadie en Chile saca este puntaje diciendo la verdad. O eres un ángel, o andas inscribiendo marcas ajenas como el Huevo Fuenzalida.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 2,
       minScore: 6,
       maxScore: 12,
-      title: "Chileno decente con señales menores",
+      title: "Al borde de la rotura",
       shortLabel: "6 a 12",
       description:
-        "Usted todavía opera dentro de los márgenes de la convivencia humana, pero el sistema detectó pequeñas grietas. No es grave, pero tampoco se haga el fino. Hay síntomas, pero nada que no se pueda ajustar.",
-      shareText: "Chileno decente. Las señales son menores, lo juro."
+        "No eres mala persona, pero tampoco te alcanza para fino: estás con promedio 3,95. Un descuido, una mala junta, y ya no hay vuelta atrás.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 3,
       minScore: 13,
       maxScore: 20,
-      title: "Roto de baja intensidad",
+      title: "Roto, pero en 12 cuotas",
       shortLabel: "13 a 20",
       description:
-        "Aquí ya no hablamos de coincidencias. Usted tiene conductas que el Chile 2026 reconoce de inmediato. No es el peor del curso, pero bastante lejos de los mejores. No le haría mal refinarse un poco.",
-      shareText: "Roto, pero de baja intensidad. Casi ni se nota."
+        "Eres roto, pero en cómodas cuotas y sin hacerle daño a nadie. Ojo, eso sí: más de alguno ya te tiene catalogado y tú ni lo sospechas.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 4,
@@ -110,38 +113,42 @@ export const rotometro2: TestDefinition = {
       title: "Roto oficial",
       shortLabel: "21 a 28",
       description:
-        "Esto ya es oficial: usted es un roto de tomo y lomo. Se recomienda tomar cartas en el asunto, y acercarse más a los cuicos. Está en el punto en que o se endereza, o se va por un tubo sin retorno de ordinariez.",
-      shareText: "Ya es oficial: roto de tomo y lomo."
+        "Ya no hay duda: eres roto oficial, con todos los timbres. Lo bueno es que tú te encuentras espectacular, y eso es lo único que te importa.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 5,
       minScore: 29,
       maxScore: 36,
-      title: "Roto y cuma profesional",
+      title: "Roto nivel avanzado",
       shortLabel: "29 a 36",
       description:
-        "Esto comienza a preocupar. Su rotería y ordinariez no tienen límite. Se recomienda que comience a estudiar a los cuicos de manera inmediata. No podemos afirmar que salga de su cumerío.",
-      shareText: "Roto y cuma profesional. Con años de experiencia."
+        "Ya vas en nivel avanzado: lo tuyo no es costumbre, es carrera. Tus amigos te quieren, pero no te presentan a sus suegros.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 6,
       minScore: 37,
       maxScore: 44,
-      title: "Monumento nacional al mal vivir",
+      title: "Riesgo de funa",
       shortLabel: "37 a 44",
       description:
-        "El sistema entró en alerta máxima. La convivencia a usted realmente le vale hongo. Lo pongan donde lo pongan, es un caso perdido. Debemos ser honestos: es muy probable que nunca salga de su estado.",
-      shareText: "Soy monumento nacional al mal vivir. Pasen a verme."
+        "Ojo, que la gente ya lo está comentando y la funa está a la vuelta de la esquina. Estás a un paso de ser el protagonista de \"Vecinos molestos\".",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     },
     {
       groupNumber: 7,
       minScore: 45,
       maxScore: 50,
-      title: "A su lado, el roto promedio es cuico",
+      title: "Funa inminente",
       shortLabel: "45 a 50",
       description:
-        "Esto ya no es gracioso. Usted es una carga para la sociedad. No aporta, no colabora, y su presencia nos hace a todos peores personas. POR FAVOR considere irse a vivir a la montaña y deje de estorbar.",
-      shareText: "A mi lado, el roto promedio es cuico."
+        "La funa ya viene en camino. Ni se te ocurra manejar en la mañana: es cosa de tiempo para que un matinal te saque de quicio y te exponga tal cual eres.",
+      // Ya no se usa al compartir (desde 2026-12-10 el mensaje es solo el título).
+      shareText: ""
     }
   ]
 };
