@@ -64,10 +64,11 @@ const questions: TestQuestion[] = questionTexts.map((text, index) => ({
 export const rotometro2: TestDefinition = {
   slug: "rotometro-2",
   title: "Rotómetro 2.0",
+  seoTitle: "Rotómetro 2.0: test de rotería, ¿qué tan roto eres?",
   eyebrow: "Chile digital actual",
   subtitle: "Una actualización del medidor para el Chile de delivery, copuchas y convivencia al límite.",
   description:
-    "Cincuenta preguntas para medir señales contemporáneas de rotería cotidiana, entre internet, transporte público, carrete, edificio, auto y grupo de WhatsApp.",
+    "El clásico test chileno de los 2000, actualizado: 50 preguntas sobre carrete, micro, WhatsApp y vecinos. En 3 minutos sabes qué tan roto eres.",
   disclaimer:
     "Este test es una pieza de humor sobre cultura popular chilena. No representa una evaluación real de personas ni pretende diagnosticar nada más serio que ganas de reírse un rato.",
   version: "2.0",

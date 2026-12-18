@@ -22,8 +22,8 @@ export function HomeFeatured({ card }: { card: TestCardData }) {
         </span>
         <span className="text-[11px] font-black uppercase tracking-[0.09em] text-muted">{card.durationLabel}</span>
       </p>
-      <h2>
-        <span className="display block text-[30px] sm:text-[48px] lg:text-[56px]">{card.title}</span>
+      <h2 className="[container-type:inline-size]">
+        <span className="display block text-[clamp(24px,9.5cqi,56px)]">{card.title}</span>
         <span className="mt-1 block text-[17px] font-extrabold text-ink/80 sm:text-xl lg:text-2xl">{card.headline}</span>
       </h2>
       <div className="flex flex-row items-center gap-4 sm:gap-5">

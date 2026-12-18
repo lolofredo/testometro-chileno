@@ -119,13 +119,13 @@ export default async function TestDetailPage({ params }: PageProps) {
       {/* Portada (dirección A del 2026-12-10): tarjeta blanca con borde del
           color del test, el nombre como título y la pregunta como bajada. */}
       <section className="mx-auto max-w-3xl px-4 pt-4 sm:pt-8">
-        <div className="grid justify-items-center gap-3 rounded-[22px] border-[3px] border-test bg-white px-5 pb-6 pt-6 text-center shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)] sm:px-8 sm:pb-8">
+        <div className="grid justify-items-center gap-3 rounded-[22px] border-[3px] border-test bg-white px-4 pb-6 pt-6 text-center shadow-[0_14px_30px_-14px_rgba(23,18,15,0.35)] sm:px-8 sm:pb-8">
           <Gauge className="h-auto w-[190px]" size={190} sweep ticks value={0.8} />
           <p className="text-[11px] font-black uppercase tracking-[0.09em] text-muted sm:text-xs">
             {test.questions.length} preguntas · {getDurationLabel(test)}
           </p>
-          <h1>
-            <span className="display block text-[38px] sm:text-6xl">{test.title}</span>
+          <h1 className="w-full min-w-0 [container-type:inline-size]">
+            <span className="display block text-[clamp(20px,9.5cqi,60px)]">{test.title}</span>
             <span className="mt-1 block text-lg font-extrabold text-ink/80 sm:text-2xl">
               {getTestHeadline(test.slug, test.title)}
             </span>

@@ -13,7 +13,7 @@ export function HeaderNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex shrink-0 items-center gap-1 sm:gap-2">
+    <nav className="hidden shrink-0 items-center gap-2 sm:flex">
       {items.map(({ href, label }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (

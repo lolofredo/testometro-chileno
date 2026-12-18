@@ -66,7 +66,7 @@ function MemeTestCard({ test }: { test: TestDefinition }) {
     >
       <div>
         <p className="mb-3 text-[11px] font-black uppercase tracking-[0.09em]">¿Te reíste?</p>
-        <p className="display text-3xl sm:text-4xl">{invitation.question}</p>
+        <p className="display text-[26px] sm:text-[32px] lg:text-[28px] xl:text-4xl">{invitation.question}</p>
         <p className="mt-3 text-sm font-bold">
           {test.title} · {test.questions.length} preguntas · {getDurationLabel(test)}
         </p>
